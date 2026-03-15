@@ -70,15 +70,13 @@ chown -R www-data:www-data ${DOC_ROOT}
 chmod -R 755 ${DOC_ROOT}
 
 # 4. VirtualHost
-VHOST_CONF="/etc/apache2/sites-available/custom-site.conf"
-
-cat <<EOF > ${VHOST_CONF}
+cat <<EOF > /etc/apache2/sites-available/custom-site.conf
 <VirtualHost *:${WEB_PORT}>
 ServerName ${SERVER_NAME}
 DocumentRoot ${DOC_ROOT}
 
-ErrorLog \${APACHE_LOG_DIR}/custom_error.log
-CustomLog \${APACHE_LOG_DIR}/custom_access.log combined
+ErrorLog $${APACHE_LOG_DIR}/custom_error.log
+CustomLog $${APACHE_LOG_DIR}/custom_access.log combined
 
 </VirtualHost>
 EOF
